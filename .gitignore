@@ -1,6 +1,4 @@
 dist/
 node_modules/
-# 公式 API 以外で取ったデータ（開発用・試しの取得）は公開しない。
-# 公式 API のデータは自動更新が git add -f で残す。
-data/raw/
+# 計算結果は自動更新のたびに data/raw から作り直す
 data/public/

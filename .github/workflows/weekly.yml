@@ -1,12 +1,16 @@
 # 毎週、データを取り直して指数を計算し、GitHub Pages に公開する。
 # 取得には Google トレンド公式 API の鍵が要る（リポジトリの Settings → Secrets → GOOGLE_TRENDS_API_KEY）。
-# 鍵が無いあいだは取得を飛ばし、手元にあるデータでページだけ作り直す。開発用データの国は公開しない（build --public）。
+# 鍵が無いあいだは取得を飛ばし、リポジトリにあるデータ（手元で取って push したもの）でページだけ作り直す。
+# 試作から取り込んだ開発用データの国は公開しない（build --public）。
 name: weekly
 
 on:
   schedule:
     - cron: "0 3 * * 1" # 毎週月曜 03:00 UTC（日本時間 12:00）
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["data/raw/**", "config/**", "site/**", "scripts/**"]
 
 permissions:
   contents: write # 取得したデータをリポジトリに残す

@@ -13,18 +13,6 @@
       "method": "manual",
       "note": "試作の17銘柄（GU・ユニクロの2店）を見て決めた仮の線。しまむらを加えたデータが取れたら見直す",
       "updated": "2026-12-14"
-    },
-    "us": {
-      "mass": null,
-      "warming": null,
-      "rise": null,
-      "earlyYoy": 20,
-      "minAvg": 8,
-      "minBase": 3,
-      "minBaseRatio": 0.25,
-      "method": "percentile",
-      "note": "データが取れたら scripts/calibrate.mjs で計算する",
-      "updated": null
     }
   }
 }

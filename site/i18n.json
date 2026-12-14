@@ -72,7 +72,7 @@
       ],
       [
         "線の決め方",
-        "{thresholdNote}量販店の数も買い物の習慣も国で違うので、線は国ごとに持つ。基準にした日本の線が日本の量産化率の分布で占める位置を求め、ほかの国ではその国の分布で同じ位置にある値を使う。年に1回見直す。"
+        "{thresholdNote}10%・5%は、ワイドパンツやスラックスのような定番が「量産化」に、ピンストライプのような量販店で探されない物が「先取り」側に入るように決めた。年に1回、定番の銘柄の判定がずれていないかを見て見直す。"
       ],
       [
         "弱いところ",
@@ -83,98 +83,9 @@
     "updated": "毎週更新。最終更新 {date}。",
     "otherMarkets": "国",
     "otherLangs": "言語",
-    "thresholdManual": "この国の線は、試作の17銘柄を見て実感と合うように人が決めた仮のもの。",
+    "thresholdManual": "線は、試作で見た銘柄が実感と合うように人が決めた仮のもの。",
     "thresholdPercentile": "この国の線は、日本の線と同じ位置（{pm}・{pw}パーセント）になるよう計算した。",
     "thresholdPending": "この国の線はデータが取れてから計算する。",
-    "trialBanner": "試しのデータです。公式 API の利用許可が出るまでの間、Google トレンドのウェブ画面から取ったもので、公開はしていません。"
-  },
-  "en": {
-    "htmlLang": "en",
-    "siteName": "Fashion Index",
-    "description": "Trending garments listed like stocks: how popular each one is (popularity index) and how much of its search comes with a mass-market brand name (mass-market share), country by country, updated weekly.",
-    "langName": "English",
-    "weekOf": "Week of {date}",
-    "dateFmt": "mon d, y",
-    "sourceLine": "Google Trends ({market})",
-    "sampleBanner": "Development data. These {n} items come from an earlier Japan-only prototype and leave out {brands}. Figures and calls are not final.",
-    "noData": "No data for this country yet. Items will appear here once collection starts.",
-    "plannedItems": "Planned items (search terms)",
-    "lede": "Most searched with a mass-market brand: {mass}. Not yet at mass-market brands, but search is rising: {early}.",
-    "none": "none",
-    "listSep": ", ",
-    "items": "Items",
-    "range": "Chart range",
-    "r1": "1Y",
-    "r3": "3Y",
-    "r5": "5Y",
-    "yoy": "YoY",
-    "share": "Mass share",
-    "pop": "Popularity",
-    "yearAgo": "Year ago",
-    "stage": "Call",
-    "category": "Category",
-    "query": "Search term",
-    "base": "Base",
-    "detail": "Item history",
-    "list": "All items",
-    "openDetail": "Show history for {name}",
-    "trendOf": "{what} of {name}",
-    "tooFew": "Too few searches in this period to calculate",
-    "logNote": "log scale",
-    "brands": "Mass-market brands used as the signal",
-    "brandsRule": "How chosen: {rule}. Reviewed {date}.",
-    "brandMissing": " (no data)",
-    "gender": {
-      "u": "",
-      "w": "mostly women",
-      "m": "mostly men"
-    },
-    "stages": {
-      "mass": "Mass market",
-      "warming": "Going mass",
-      "faded": "Past its peak",
-      "early": "Early",
-      "steady": "Steady",
-      "insufficient": "Too little data"
-    },
-    "method": "How the index works",
-    "notes": [
-      [
-        "Source data",
-        "Weekly search interest from Google Trends ({market}). For each item, the plain term and the same term with each mass-market brand in front (for example \"{brandEx} …\") are requested together, so they share one scale. Values are relative, not search counts."
-      ],
-      [
-        "Popularity index",
-        "The item's weekly value, rebased so that the average of its first 52 weeks equals 100. If an item was barely searched in its first year, the first 52 weeks with real search become the base (marked \"Base\" on the chart). Seasonal items swing hard, so we never compare with the previous week."
-      ],
-      [
-        "YoY",
-        "Search over the latest 13 weeks against the same 13 weeks a year earlier, so seasons cancel out."
-      ],
-      [
-        "Mass-market share",
-        "Branded search over the latest 13 weeks ({brands} combined) divided by search for the item itself. The more people add a mass-market brand to the search, the more people are starting to buy it. Items averaging under {minAvg} over the 13 weeks are not calculated: the values are too coarse."
-      ],
-      [
-        "Calls",
-        "Applied top to bottom. Mass market: share of {mass}% or more. Going mass: {warming}% or more, or up {rise} points or more from a year ago. Past its peak: {mass}% or more a year ago, under {warming}% now. Early: under {warming}% while search is up {earlyYoy}% or more on the year. Everything else is Steady."
-      ],
-      [
-        "Setting the lines",
-        "{thresholdNote}Shopping habits and the number of brands differ by country, so each country has its own lines. We find where Japan's hand-set lines sit in Japan's distribution of shares, then use the values at the same positions in each other country's distribution. Reviewed once a year."
-      ],
-      [
-        "Limits",
-        "Search data does not split by gender (\"mostly women\" tags are editorial). It counts people searching, not people buying or wearing. Branded searches are small, so small differences in share are rough. Items and search terms are picked by hand."
-      ]
-    ],
-    "citation": "Data source: Google Trends (https://www.google.com/trends)",
-    "updated": "Updated weekly. Last updated {date}.",
-    "otherMarkets": "Country",
-    "otherLangs": "Language",
-    "thresholdManual": "This country's lines were set by hand after checking the prototype's first 17 items against what felt right; they are provisional. ",
-    "thresholdPercentile": "This country's lines were calculated to sit at the same positions as Japan's ({pm} and {pw} percent). ",
-    "thresholdPending": "This country's lines will be calculated once data is in. ",
-    "trialBanner": "Trial data, taken from the Google Trends website while we wait for official API access. Not published."
+    "trialBanner": "Google トレンド公式 API の利用許可が出るまでの間、Google トレンドのウェブ画面から取ったデータを載せています。更新は手動で、毎週とは限りません。"
   }
 }

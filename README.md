@@ -2,7 +2,7 @@
 
 流行の服を株の銘柄のように並べ、国ごとに「どれだけ流行っているか（人気指数）」と「どれだけ量販店で探されているか（量産化率）」を毎週更新する静的サイト。今それを買うと人とかぶるか、まだ先取りできるかを判断するためのもの。
 
-最初の範囲：日本とアメリカ、各30銘柄、週1回。表示は日本語と英語。
+いまの範囲：日本の30銘柄、日本語のみ。設定は国と言語を足せる作りのまま（アメリカと英語は 2026-12-14 にいったん外した）。
 
 ## 使い方
 
@@ -24,13 +24,13 @@ node scripts/import-prototype.mjs ../fashion/data/trends.json
 
 このデータには しまむら が無く、ページに「開発用のデータ」と出る。`build.mjs --public`（自動更新）では公開されない。
 
-公式 API の許可が出るまで、Google トレンドのウェブ画面の内部の取り方で試しに取ることもできる（非公式。規約上は灰色なので公開しない。`--public` のビルドでは外れ、`data/` は git に入れない）：
+公式 API の許可が出るまでは、Google トレンドのウェブ画面の内部の取り方（非公式）で取ったデータを、注記を付けて公開している。取り直しは手元で手動：
+
+断られたら（429）間を空けて数回やり直し、だめなら止まる。再実行すると、その日に取り終えた銘柄は飛ばして続きから取る。取り直したら `data/raw/jp.json` をコミットして push すると、自動更新でページが作り直される。
 
 ```
-TRENDS_SOURCE=google-trends-web node scripts/fetch.mjs jp us
+TRENDS_SOURCE=google-trends-web node scripts/fetch.mjs jp
 ```
-
-断られたら（429）間を空けて数回やり直し、だめなら止まる。再実行すると、その日に取り終えた銘柄は飛ばして続きから取る。
 
 ## フォルダ
 
@@ -42,7 +42,7 @@ TRENDS_SOURCE=google-trends-web node scripts/fetch.mjs jp us
 | `scripts/sources/` | 取得元ごとの部分。公式 API（許可が出たら実装）と、試し用の非公式な取り方 |
 | `scripts/lib/stats.mjs` | 指数と判定の計算（入出力は配列だけ） |
 | `site/` | ページの見た目（style.css）、グラフ（app.js）、表示の言葉（i18n.json） |
-| `.github/workflows/weekly.yml` | 毎週月曜に 取得→計算→ページ作成→GitHub Pages へ公開 |
+| `.github/workflows/weekly.yml` | 毎週月曜と push のたびに 計算→ページ作成→GitHub Pages へ公開（公式 API の鍵があれば取得も） |
 
 ## 銘柄・国・店を増やすとき
 
@@ -58,4 +58,4 @@ TRENDS_SOURCE=google-trends-web node scripts/fetch.mjs jp us
 
 ## データ源
 
-Google トレンド公式 API（アルファ版、申し込み制）を使う予定。許可が出るまで、公開するデータは無い。非公式な取り方と有料の取得代行は使わない。表示には「Data source: Google Trends」と書く。
+Google トレンド公式 API（アルファ版）に 2026-12-14 に申し込み済み。許可が出たら `scripts/sources/google-trends-api.mjs` を実装して切り替える。それまでは非公式に取ったデータを注記付きで載せる。有料の取得代行は使わない。表示には「Data source: Google Trends」と書く。
