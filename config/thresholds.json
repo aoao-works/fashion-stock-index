@@ -1,0 +1,30 @@
+{
+  "_説明": "判定の線を国ごとに持つ。基準国（reference）の線は人が実感と照らして決め、ほかの国はその線が基準国の量産化率の分布で何パーセントの位置にあるかを求め、同じ位置の値を使う（node scripts/calibrate.mjs で計算して書き込む）。年1回見直す。mass/warming/rise は量産化率（%）、rise は1年前からの増加（ポイント）、earlyYoy は検索の前年比（%）。minAvg は13週の検索の平均の下限、minBase は人気指数の基準にする52週の平均の下限、minBaseRatio は同じく全期間の平均に対する下限の割合。",
+  "reference": "jp",
+  "markets": {
+    "jp": {
+      "mass": 10,
+      "warming": 5,
+      "rise": 3,
+      "earlyYoy": 20,
+      "minAvg": 8,
+      "minBase": 3,
+      "minBaseRatio": 0.25,
+      "method": "manual",
+      "note": "試作の17銘柄（GU・ユニクロの2店）を見て決めた仮の線。しまむらを加えたデータが取れたら見直す",
+      "updated": "2026-12-14"
+    },
+    "us": {
+      "mass": null,
+      "warming": null,
+      "rise": null,
+      "earlyYoy": 20,
+      "minAvg": 8,
+      "minBase": 3,
+      "minBaseRatio": 0.25,
+      "method": "percentile",
+      "note": "データが取れたら scripts/calibrate.mjs で計算する",
+      "updated": null
+    }
+  }
+}

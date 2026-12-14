@@ -1,0 +1,84 @@
+{
+  "_説明": "日本。queries は概念ID→この国の検索語。量販店付きの語は「{店の検索語} {検索語}」で作る。brands は年1回見直す（reviewed に日付）。",
+  "id": "jp",
+  "geo": "JP",
+  "defaultLang": "ja",
+  "name": {
+    "ja": "日本",
+    "en": "Japan"
+  },
+  "brands": {
+    "reviewed": "2026-12",
+    "rule": {
+      "ja": "国内の衣料品売上の上位の量販店のうち、「店名＋服の名前」で検索される店",
+      "en": "Japan's largest mass-market apparel chains that people name when searching for a garment"
+    },
+    "list": [
+      {
+        "id": "gu",
+        "query": "GU",
+        "name": {
+          "ja": "GU",
+          "en": "GU"
+        }
+      },
+      {
+        "id": "uniqlo",
+        "query": "ユニクロ",
+        "name": {
+          "ja": "ユニクロ",
+          "en": "Uniqlo"
+        }
+      },
+      {
+        "id": "shimamura",
+        "query": "しまむら",
+        "name": {
+          "ja": "しまむら",
+          "en": "Shimamura"
+        }
+      }
+    ]
+  },
+  "anchors": {
+    "mass": [
+      "wide-pants",
+      "fleece"
+    ],
+    "niche": [
+      "pinstripe"
+    ]
+  },
+  "queries": {
+    "balloon-pants": "バルーンパンツ",
+    "curved-pants": "カーブパンツ",
+    "wide-pants": "ワイドパンツ",
+    "slacks": "スラックス",
+    "cargo-pants": "カーゴパンツ",
+    "maxi-skirt": "マキシスカート",
+    "suede-jacket": "スウェード ジャケット",
+    "leather-jacket": "レザージャケット",
+    "trench-coat": "トレンチコート",
+    "chester-coat": "チェスターコート",
+    "short-blouson": "ショート丈ブルゾン",
+    "barn-jacket": "バーンジャケット",
+    "fleece": "フリース",
+    "puffer": "ダウンジャケット",
+    "track-jacket": "トラックジャケット",
+    "v-neck-knit": "Vネックニット",
+    "collared-cardigan": "襟付きカーディガン",
+    "pattern-knit": "柄ニット",
+    "knit-polo": "ニットポロ",
+    "rugby-shirt": "ラガーシャツ",
+    "ballet-flats": "バレエシューズ",
+    "mary-janes": "メリージェーン",
+    "loafers": "ローファー",
+    "western-boots": "ウエスタンブーツ",
+    "silver-necklace": "シルバーネックレス",
+    "burgundy-knit": "ボルドー ニット",
+    "red-knit": "赤 ニット",
+    "grey-knit": "グレー ニット",
+    "pinstripe": "ピンストライプ",
+    "leopard": "レオパード"
+  }
+}

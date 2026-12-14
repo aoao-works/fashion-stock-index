@@ -1,0 +1,52 @@
+{
+  "_説明": "銘柄の「概念」。国をまたいで共通。検索語は config/markets/*.json に国ごとに書く。gender は検索データでは分けられないので、編集で付ける目印（u=両方, w=主に女性, m=主に男性）。",
+  "categories": {
+    "tops": { "ja": "トップス", "en": "Tops" },
+    "outer": { "ja": "アウター", "en": "Outerwear" },
+    "bottoms": { "ja": "ボトムス", "en": "Bottoms" },
+    "shoes": { "ja": "靴", "en": "Shoes" },
+    "acc": { "ja": "小物", "en": "Accessories" },
+    "pattern": { "ja": "色・柄", "en": "Colors & prints" }
+  },
+  "concepts": [
+    { "id": "balloon-pants", "category": "bottoms", "gender": "u", "name": { "ja": "バルーンパンツ", "en": "Barrel pants" } },
+    { "id": "curved-pants", "category": "bottoms", "gender": "u", "name": { "ja": "カーブパンツ", "en": "Horseshoe jeans" } },
+    { "id": "wide-pants", "category": "bottoms", "gender": "u", "name": { "ja": "ワイドパンツ", "en": "Wide-leg pants" } },
+    { "id": "slacks", "category": "bottoms", "gender": "u", "name": { "ja": "スラックス", "en": "Trousers" } },
+    { "id": "cargo-pants", "category": "bottoms", "gender": "u", "name": { "ja": "カーゴパンツ", "en": "Cargo pants" } },
+    { "id": "maxi-skirt", "category": "bottoms", "gender": "w", "name": { "ja": "マキシスカート", "en": "Maxi skirt" } },
+    { "id": "jorts", "category": "bottoms", "gender": "u", "name": { "ja": "デニムショーツ", "en": "Jorts" } },
+    { "id": "capri-pants", "category": "bottoms", "gender": "w", "name": { "ja": "カプリパンツ", "en": "Capri pants" } },
+
+    { "id": "suede-jacket", "category": "outer", "gender": "u", "name": { "ja": "スウェードジャケット", "en": "Suede jacket" } },
+    { "id": "leather-jacket", "category": "outer", "gender": "u", "name": { "ja": "レザージャケット", "en": "Leather jacket" } },
+    { "id": "trench-coat", "category": "outer", "gender": "u", "name": { "ja": "トレンチコート", "en": "Trench coat" } },
+    { "id": "chester-coat", "category": "outer", "gender": "u", "name": { "ja": "チェスターコート", "en": "Chesterfield coat" } },
+    { "id": "short-blouson", "category": "outer", "gender": "u", "name": { "ja": "ショート丈ブルゾン", "en": "Cropped blouson" } },
+    { "id": "barn-jacket", "category": "outer", "gender": "u", "name": { "ja": "バーンジャケット", "en": "Barn jacket" } },
+    { "id": "fleece", "category": "outer", "gender": "u", "name": { "ja": "フリース", "en": "Fleece jacket" } },
+    { "id": "puffer", "category": "outer", "gender": "u", "name": { "ja": "ダウンジャケット", "en": "Puffer jacket" } },
+    { "id": "track-jacket", "category": "outer", "gender": "u", "name": { "ja": "トラックジャケット", "en": "Track jacket" } },
+    { "id": "bomber-jacket", "category": "outer", "gender": "u", "name": { "ja": "ボンバージャケット", "en": "Bomber jacket" } },
+
+    { "id": "v-neck-knit", "category": "tops", "gender": "u", "name": { "ja": "Vネックニット", "en": "V-neck sweater" } },
+    { "id": "collared-cardigan", "category": "tops", "gender": "u", "name": { "ja": "襟付きカーディガン", "en": "Collared cardigan" } },
+    { "id": "pattern-knit", "category": "tops", "gender": "u", "name": { "ja": "柄ニット", "en": "Patterned sweater" } },
+    { "id": "knit-polo", "category": "tops", "gender": "u", "name": { "ja": "ニットポロ", "en": "Knit polo" } },
+    { "id": "rugby-shirt", "category": "tops", "gender": "u", "name": { "ja": "ラガーシャツ", "en": "Rugby shirt" } },
+    { "id": "quarter-zip", "category": "tops", "gender": "u", "name": { "ja": "ハーフジップニット", "en": "Quarter-zip sweater" } },
+
+    { "id": "ballet-flats", "category": "shoes", "gender": "w", "name": { "ja": "バレエシューズ", "en": "Ballet flats" } },
+    { "id": "mary-janes", "category": "shoes", "gender": "w", "name": { "ja": "メリージェーン", "en": "Mary Janes" } },
+    { "id": "loafers", "category": "shoes", "gender": "u", "name": { "ja": "ローファー", "en": "Loafers" } },
+    { "id": "western-boots", "category": "shoes", "gender": "u", "name": { "ja": "ウエスタンブーツ", "en": "Cowboy boots" } },
+
+    { "id": "silver-necklace", "category": "acc", "gender": "u", "name": { "ja": "シルバーネックレス", "en": "Silver necklace" } },
+
+    { "id": "burgundy-knit", "category": "pattern", "gender": "u", "name": { "ja": "ボルドーのニット", "en": "Burgundy sweater" } },
+    { "id": "red-knit", "category": "pattern", "gender": "u", "name": { "ja": "赤のニット", "en": "Red sweater" } },
+    { "id": "grey-knit", "category": "pattern", "gender": "u", "name": { "ja": "グレーのニット", "en": "Grey sweater" } },
+    { "id": "pinstripe", "category": "pattern", "gender": "u", "name": { "ja": "ピンストライプ", "en": "Pinstripe" } },
+    { "id": "leopard", "category": "pattern", "gender": "u", "name": { "ja": "レオパード柄", "en": "Leopard print" } }
+  ]
+}

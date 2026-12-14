@@ -1,0 +1,56 @@
+# 毎週、データを取り直して指数を計算し、GitHub Pages に公開する。
+# 取得には Google トレンド公式 API の鍵が要る（リポジトリの Settings → Secrets → GOOGLE_TRENDS_API_KEY）。
+# 鍵が無いあいだは取得を飛ばし、手元にあるデータでページだけ作り直す。開発用データの国は公開しない（build --public）。
+name: weekly
+
+on:
+  schedule:
+    - cron: "0 3 * * 1" # 毎週月曜 03:00 UTC（日本時間 12:00）
+  workflow_dispatch:
+
+permissions:
+  contents: write # 取得したデータをリポジトリに残す
+  pages: write
+  id-token: write
+
+concurrency:
+  group: weekly
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GOOGLE_TRENDS_API_KEY: ${{ secrets.GOOGLE_TRENDS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test test/
+      - name: データを取る
+        if: env.GOOGLE_TRENDS_API_KEY != ''
+        run: node scripts/fetch.mjs
+      - run: node scripts/compute.mjs
+      - run: node scripts/build.mjs --public
+      - name: 取得したデータを残す
+        if: env.GOOGLE_TRENDS_API_KEY != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/
+          git diff --cached --quiet || git commit -m "data: $(date -u +%F) の週の更新"
+          git push
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

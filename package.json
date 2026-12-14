@@ -1,0 +1,14 @@
+{
+  "name": "fashion-stock-index",
+  "private": true,
+  "type": "module",
+  "description": "流行の服を株の銘柄のように見る、国別のファッション指数（静的サイト）",
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs",
+    "compute": "node scripts/compute.mjs",
+    "calibrate": "node scripts/calibrate.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=20" }
+}
