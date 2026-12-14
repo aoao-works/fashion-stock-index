@@ -2,12 +2,12 @@
 :root {
   color-scheme: light dark;
   --bg: #fbfaf7; --fg: #161616; --muted: #66645f; --line: #d8d5cd; --rule: #161616; --panel: #f1efe9;
-  --bad: #a8231b; --warn: #8a5800; --ok: #1d6a39; --plot: #1f4e8c; --grid: #e6e3dc; --ref: #9a978f;
+  --bad: #a8231b; --warn: #8a5800; --ok: #1d6a39; --up: #0f7b3c; --down: #c8261c; --plot: #1f4e8c; --grid: #e6e3dc; --ref: #9a978f;
   --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #141414; --fg: #eceae5; --muted: #a29f98; --line: #363531; --rule: #eceae5; --panel: #1f1e1c;
-    --bad: #f0857c; --warn: #e3b35a; --ok: #74cc93; --plot: #7fa9e6; --grid: #2a2927; --ref: #6f6c66; }
+    --bad: #f0857c; --warn: #e3b35a; --ok: #74cc93; --up: #4cc37a; --down: #ff6b5e; --plot: #7fa9e6; --grid: #2a2927; --ref: #6f6c66; }
 }
 :lang(en) { --font: "Helvetica Neue", Arial, "Hiragino Sans", "Noto Sans JP", sans-serif; }
 * { box-sizing: border-box; }
@@ -43,8 +43,10 @@ h3 { font-size: 14px; font-weight: 700; margin: 0; }
 
 .board { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); border-left: 1px solid var(--line); }
 @media (max-width: 480px) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 10px 12px 6px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-decoration: none; }
-.cell:hover, .cell:focus-visible { background: var(--panel); outline: none; }
+.cell { position: relative; display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 10px 12px 6px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.cell:hover, .cell:has(.hit-link:focus-visible) { background: var(--panel); }
+.hit-link { position: absolute; inset: 0; z-index: 1; }
+.hit-link:focus-visible { outline: 2px solid var(--fg); outline-offset: -2px; }
 .cell[aria-current="true"] { background: var(--panel); }
 .top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; min-width: 0; }
 .nm { font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
@@ -98,3 +100,38 @@ td a:hover { text-decoration: underline; }
 .planned { list-style: none; padding: 0; margin: 8px 0 0; columns: 2 220px; font-size: 14px; }
 .planned li { padding: 4px 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
 footer { border-top: 1px solid var(--line); padding-top: 10px; }
+
+/* 上がったら緑、下がったら赤（株価と同じ） */
+.up, .sub b.up { color: var(--up); } .down, .sub b.down { color: var(--down); }
+b.up, b.down { font-weight: 700; }
+
+/* 概況 */
+.ov { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-left: 1px solid var(--line); }
+@media (max-width: 960px) { .ov { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .ov { grid-template-columns: minmax(0, 1fr); } }
+.ov-col { padding: 12px 16px 14px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
+.ov h3 { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+.ov h3.mt { margin-top: 14px; }
+.breadth { display: flex; gap: 18px; align-items: baseline; }
+.breadth p { display: flex; flex-direction: column; }
+.big { font-size: 30px; line-height: 1.1; font-weight: 700; }
+.bbar { display: flex; height: 6px; margin-top: 10px; background: var(--grid); }
+.bbar span { display: block; height: 100%; }
+.bu { background: var(--up); } .bd { background: var(--down); } .bf { background: var(--ref); }
+.counts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; }
+.counts li { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; border-bottom: 1px solid var(--line); padding: 3px 0; }
+.rank { list-style: none; counter-reset: r; padding: 0; margin: 0; }
+.rank li { counter-increment: r; display: flex; align-items: baseline; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.rank li::before { content: counter(r); color: var(--muted); font-size: 12px; width: 1em; }
+.rank a { flex: 1; min-width: 0; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rank a:hover { text-decoration: underline; }
+.rank .sub { font-size: 12px; }
+
+/* マイ銘柄 */
+.star { position: relative; z-index: 2; font: inherit; font-size: 15px; line-height: 1; background: none; border: 0; padding: 0 4px 0 0; color: var(--muted); cursor: pointer; }
+.star[aria-pressed="true"] { color: var(--warn); }
+.star:hover { color: var(--fg); }
+td .star { padding-right: 6px; }
+.mine-note { padding: 10px 0; font-size: 13px; }
+.mine-note b { color: var(--fg); }
+#mine-board { margin-top: 2px; }

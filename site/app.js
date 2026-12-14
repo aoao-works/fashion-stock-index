@@ -1,4 +1,5 @@
-// 折れ線グラフ・期間の切り替え・銘柄の選択。数字と判定は HTML に入っているので、ここはグラフだけ。
+// 折れ線グラフ・期間の切り替え・銘柄の選択・マイ銘柄。数字と判定は HTML に入っている。
+// マイ銘柄はこのブラウザの localStorage にだけ保存する（Cookie と違い、ページを開くたびにサーバーへ送られない）。
 (() => {
   const D = JSON.parse(document.getElementById("fx-data").textContent);
   const NS = "http://www.w3.org/2000/svg";
@@ -153,9 +154,9 @@
     if (!it) return;
     document.getElementById("pick").value = it.id;
     for (const c of document.querySelectorAll(".cell")) c.setAttribute("aria-current", String(c.dataset.id === it.id));
-    const st = document.getElementById("stats"), b = t => html("b", null, t);
+    const st = document.getElementById("stats"), b = (t, v) => { const e = html("b", null, t); if (v) e.className = v > 0 ? "up" : "down"; return e; };
     const tag = html("span", "tag " + it.tone, it.stageLabel);
-    st.replaceChildren(tag, `　${D.L.pop} `, b(fmtPop(it.s.pop)), `　${D.L.yoy} `, b(fmtChg(it.s.yoy)), `　${D.L.share} `, b(fmtRate(it.s.now)),
+    st.replaceChildren(tag, `　${D.L.pop} `, b(fmtPop(it.s.pop)), `　${D.L.yoy} `, b(fmtChg(it.s.yoy), it.s.yoy), `　${D.L.share} `, b(fmtRate(it.s.now)),
       ` (${D.L.yearAgo} `, b(fmtRate(it.s.prev)), ")", `　${D.L.query}: `, b(it.query), ...(it.gender ? [`　${it.gender}`] : []));
     line(document.getElementById("c-pop"), it.pop, {
       h: 240, axes: true, log: true, refs: [{ v: 100 }], fmt: trim, label: fill(D.L.trendOf, { name: it.name, what: D.L.pop }),
@@ -167,12 +168,41 @@
     });
   }
 
-  const all = () => { sparks(); detail(); };
+  // マイ銘柄：☆で選んだ銘柄を上にまとめる
+  const KEY = "fx-mine-" + D.market;
+  let mine = [];
+  try { mine = JSON.parse(localStorage.getItem(KEY) || "[]").filter(id => byId[id]); } catch { mine = []; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch { /* 保存できないブラウザでは、このページを開いている間だけ覚える */ } };
+  function renderMine() {
+    for (const s of document.querySelectorAll("[data-star]")) {
+      const on = mine.includes(s.dataset.star), nm = byId[s.dataset.star].name;
+      s.setAttribute("aria-pressed", String(on));
+      s.setAttribute("aria-label", fill(on ? D.L.starOn : D.L.starOff, { name: nm }));
+      s.textContent = on ? "★" : "☆";
+    }
+    const box = document.getElementById("mine-board"), note = document.getElementById("mine-summary");
+    box.replaceChildren(...mine.map(id => document.querySelector(`#all-board .cell[data-id="${id}"]`).cloneNode(true)));
+    box.hidden = !mine.length;
+    if (!mine.length) { note.textContent = D.L.mineEmpty; return; }
+    const pick = sts => { const n = mine.filter(id => sts.includes(byId[id].stage)).map(id => byId[id].name); return n.length ? n.join(D.L.listSep) : D.L.none; };
+    const parts = fill(D.L.mineSummary, { n: mine.length, mass: "\u0000", early: "\u0001" }).split(/([\u0000\u0001])/);
+    note.replaceChildren(...parts.map(p => p === "\u0000" ? html("b", "down", pick(["mass", "warming"])) : p === "\u0001" ? html("b", "up", pick(["early"])) : p));
+    for (const sp of box.querySelectorAll(".spark")) { const it = byId[sp.dataset.id]; line(sp, it.pop, { h: 50, refs: [{ v: 100 }], fmt: fmtPop, label: fill(D.L.trendOf, { name: it.name, what: D.L.pop }) }); }
+  }
+
+  const all = () => { sparks(); detail(); renderMine(); };
   const select = (id, scroll) => { state.sel = id; detail(); if (scroll) document.getElementById("detail").scrollIntoView({ block: "start" }); };
 
-  document.querySelectorAll("[data-id]").forEach(a => {
-    if (a.tagName !== "A") return;
-    a.addEventListener("click", e => { e.preventDefault(); select(a.dataset.id, true); });
+  document.addEventListener("click", e => {
+    const star = e.target.closest("[data-star]");
+    if (star) {
+      const id = star.dataset.star;
+      mine = mine.includes(id) ? mine.filter(x => x !== id) : [...mine, id];
+      save(); renderMine(); detail();
+      return;
+    }
+    const a = e.target.closest("a[data-id]");
+    if (a) { e.preventDefault(); select(a.dataset.id, true); }
   });
   document.getElementById("pick").addEventListener("change", e => select(e.target.value, false));
   document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
