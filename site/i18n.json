@@ -85,7 +85,8 @@
     "otherLangs": "言語",
     "thresholdManual": "この国の線は、試作の17銘柄を見て実感と合うように人が決めた仮のもの。",
     "thresholdPercentile": "この国の線は、日本の線と同じ位置（{pm}・{pw}パーセント）になるよう計算した。",
-    "thresholdPending": "この国の線はデータが取れてから計算する。"
+    "thresholdPending": "この国の線はデータが取れてから計算する。",
+    "trialBanner": "試しのデータです。公式 API の利用許可が出るまでの間、Google トレンドのウェブ画面から取ったもので、公開はしていません。"
   },
   "en": {
     "htmlLang": "en",
@@ -173,6 +174,7 @@
     "otherLangs": "Language",
     "thresholdManual": "This country's lines were set by hand after checking the prototype's first 17 items against what felt right; they are provisional. ",
     "thresholdPercentile": "This country's lines were calculated to sit at the same positions as Japan's ({pm} and {pw} percent). ",
-    "thresholdPending": "This country's lines will be calculated once data is in. "
+    "thresholdPending": "This country's lines will be calculated once data is in. ",
+    "trialBanner": "Trial data, taken from the Google Trends website while we wait for official API access. Not published."
   }
 }

@@ -1,5 +1,5 @@
 // data/public/{国}.json から静的サイトを dist/ に作る。使い方: node scripts/build.mjs
-// --public を付けると、開発用データ（sample）の国は「データなし」として作る（自動更新で公開するときに使う）。
+// --public を付けると、開発用データ（sample）や非公式に試し取りしたデータ（trial）の国は「データなし」として作る（自動更新で公開するときに使う）。
 // ページは /{言語}/{国}/ 。数字と判定は HTML に書き出す（JavaScript なしでも読める）。グラフだけ assets/app.js が描く。
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -30,7 +30,7 @@ for (const f of ["app.js", "style.css"]) {
 const PUBLIC = process.argv.includes("--public");
 const data = Object.fromEntries(markets.map(m => {
   const d = existsSync(at(`data/public/${m.id}.json`)) ? readJson(`data/public/${m.id}.json`) : null;
-  return [m.id, d && PUBLIC && d.sample ? null : d];
+  return [m.id, d && PUBLIC && (d.sample || d.trial) ? null : d];
 }));
 
 function nav(L, lang, m) {
@@ -73,7 +73,8 @@ ${notes(L, lang, m, null)}</main></body></html>`;
   const items = D.items, week = D.weeks.at(-1);
   const names = sts => { const n = items.filter(i => sts.includes(i.summary.stage)).map(i => name(i.id)); return n.length ? n.join(L.listSep) : L.none; };
   const missingBrands = D.brands.filter(b => b.missing).map(b => b.name[lang]).join(L.listSep);
-  const banner = D.sample ? `<p class="banner">${esc(fill(L.sampleBanner, { n: items.length, brands: missingBrands }))}</p>` : "";
+  const banner = D.sample ? `<p class="banner">${esc(fill(L.sampleBanner, { n: items.length, brands: missingBrands }))}</p>`
+    : D.trial ? `<p class="banner">${esc(L.trialBanner)}</p>` : "";
   const lede = fill(esc(L.lede), { mass: `<b>${esc(names(["mass", "warming"]))}</b>`, early: `<b>${esc(names(["early"]))}</b>` });
 
   const cells = items.map(i => { const s = i.summary; return `<a class="cell" href="#detail" data-id="${i.id}" aria-label="${esc(fill(L.openDetail, { name: name(i.id) }))}">

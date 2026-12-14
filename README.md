@@ -12,7 +12,7 @@
 node scripts/fetch.mjs [国ID...]   # 取得 → data/raw/{国}.json（公式 API の鍵が要る）
 node scripts/compute.mjs           # 計算 → data/public/{国}.json
 node scripts/build.mjs             # サイト → dist/（--public で開発用データの国を外す）
-node --test test/                  # 計算のテスト
+node --test test/*.test.mjs        # 計算のテスト
 node scripts/calibrate.mjs         # 判定の線の計算（--write で config/thresholds.json に書く）
 ```
 
@@ -24,6 +24,14 @@ node scripts/import-prototype.mjs ../fashion/data/trends.json
 
 このデータには しまむら が無く、ページに「開発用のデータ」と出る。`build.mjs --public`（自動更新）では公開されない。
 
+公式 API の許可が出るまで、Google トレンドのウェブ画面の内部の取り方で試しに取ることもできる（非公式。規約上は灰色なので公開しない。`--public` のビルドでは外れ、`data/` は git に入れない）：
+
+```
+TRENDS_SOURCE=google-trends-web node scripts/fetch.mjs jp us
+```
+
+断られたら（429）間を空けて数回やり直し、だめなら止まる。再実行すると、その日に取り終えた銘柄は飛ばして続きから取る。
+
 ## フォルダ
 
 | 場所 | 中身 |
@@ -31,7 +39,7 @@ node scripts/import-prototype.mjs ../fashion/data/trends.json
 | `config/concepts.json` | 銘柄の「概念」（国をまたいで共通）。分類、男女の目印、表示名（日本語・英語） |
 | `config/markets/{国}.json` | その国の検索語（概念ID→語）、量産化の目印にする量販店（最大4つ、年1回見直し）、線を確かめる目印の銘柄 |
 | `config/thresholds.json` | 国ごとの判定の線 |
-| `scripts/sources/` | 取得元ごとの部分。いまは Google トレンド公式 API の差し込み口だけ（許可が出たら実装） |
+| `scripts/sources/` | 取得元ごとの部分。公式 API（許可が出たら実装）と、試し用の非公式な取り方 |
 | `scripts/lib/stats.mjs` | 指数と判定の計算（入出力は配列だけ） |
 | `site/` | ページの見た目（style.css）、グラフ（app.js）、表示の言葉（i18n.json） |
 | `.github/workflows/weekly.yml` | 毎週月曜に 取得→計算→ページ作成→GitHub Pages へ公開 |

@@ -8,7 +8,7 @@
     "compute": "node scripts/compute.mjs",
     "calibrate": "node scripts/calibrate.mjs",
     "build": "node scripts/build.mjs",
-    "test": "node --test test/"
+    "test": "node --test test/*.test.mjs"
   },
   "engines": { "node": ">=20" }
 }

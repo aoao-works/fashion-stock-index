@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test test/
+      - run: node --test test/*.test.mjs
       - name: データを取る
         if: env.GOOGLE_TRENDS_API_KEY != ''
         run: node scripts/fetch.mjs

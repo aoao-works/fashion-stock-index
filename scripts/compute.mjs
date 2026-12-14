@@ -19,7 +19,7 @@ for (const m of markets) {
   for (const id of m.anchors.mass) { const it = items.find(i => i.id === id); if (it && it.summary.stage !== "mass") console.log(`  注意: 目印 ${id} が量産化に入っていません（${it.summary.now}%）`); }
   for (const id of m.anchors.niche) { const it = items.find(i => i.id === id); if (it && ["mass", "warming"].includes(it.summary.stage)) console.log(`  注意: 目印 ${id} が量産化側に入っています（${it.summary.now}%）`); }
   const out = {
-    market: m.id, geo: m.geo, source: raw.source, sample: raw.sample, fetched: raw.fetched, weeks: raw.weeks,
+    market: m.id, geo: m.geo, source: raw.source, sample: raw.sample, trial: !!raw.trial, fetched: raw.fetched, weeks: raw.weeks,
     brands: m.brands.list.map(b => ({ ...b, missing: raw.brandsMissing.includes(b.id) })),
     thresholds: t, missing, items,
   };
